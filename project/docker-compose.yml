@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: customer-service-system
+    ports:
+      - "8000:8000"
+    environment:
+      - SILICONFLOW_API_KEY=${SILICONFLOW_API_KEY}
+      - DB_PATH=/app/data/customer_service.db
+      - CHECKPOINTS_DB=/app/data/checkpoints.db
+      - FAISS_INDEX_PATH=/app/faiss_index
+    volumes:
+      - ./data:/app/data
+      - ./faiss_index:/app/faiss_index
+      - ./checkpoints.db:/app/checkpoints.db
+    restart: unless-stopped
+    networks:
+      - customer-service-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+
+  # 可选：添加 Nginx 反向代理
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: customer-service-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - app
+  #   networks:
+  #     - customer-service-network
+  #   restart: unless-stopped
+
+networks:
+  customer-service-network:
+    driver: bridge
+
+volumes:
+  data:
+  faiss_index:
