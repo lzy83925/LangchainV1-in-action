@@ -4,7 +4,7 @@
 
 ## 📚 项目简介
 
-这是一个完整的 LangChain 1.0 学习项目，包含从基础入门到企业级应用的全套教程和实战案例。所有代码基于 **LangChain 1.0** 和 **LangGraph 1.0** 最新 API 开发。
+这是一个完整的 LangChain 1.0 学习项目，包含从基础入门到企业级应用的全套教程和实战案例。所有代码基于 **LangChain 1.0** 和 **LangGraph 1.0** 最新 API 开发。B站上有完整的视频教学，地址如下：[LangchainV1.0实战-开篇_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1oVUDBxEBY/)
 
 ## 🎯 适合人群
 

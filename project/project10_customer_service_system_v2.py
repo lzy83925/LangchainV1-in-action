@@ -20,6 +20,7 @@ import uuid
 
 # LangChain 1.0
 from langchain.chat_models import init_chat_model
+from langchain_openai import OpenAIEmbeddings
 from langchain.agents import create_agent
 from langchain.agents.middleware import SummarizationMiddleware, ModelCallLimitMiddleware
 from langchain_core.tools import tool
@@ -209,10 +210,10 @@ class KnowledgeBase:
         self.persist_path = persist_path
 
         # 1. Embeddings 配置（归一化用于余弦相似度）
-        self.embeddings = HuggingFaceEmbeddings(
-            model_name="BAAI/bge-small-zh-v1.5",
-            model_kwargs={'device': 'cpu'},
-            encode_kwargs={'normalize_embeddings': True}  # 👈 余弦相似度必须归一化
+        self.embeddings = OpenAIEmbeddings(
+            base_url="https://api.siliconflow.cn/v1",
+            api_key=os.getenv("SILICONFLOW_API_KEY"),
+            model="BAAI/bge-m3"
         )
 
         # 2. 文本分割器（RecursiveCharacterTextSplitter）
